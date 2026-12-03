@@ -1,0 +1,502 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Safety | Smart Transportation System</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #07111f;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0c1b2e;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #203650;
+    }
+
+    .logo {
+      color: #39d5ff;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 9px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #39d5ff;
+    }
+
+    .hero {
+      min-height: 490px;
+      padding: 90px 8%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at top, #16466c, transparent 55%),
+        linear-gradient(135deg, #07111f, #102d49);
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 65px);
+      color: #39d5ff;
+      margin-bottom: 15px;
+      animation: appear 1s ease;
+    }
+
+    .hero p {
+      max-width: 750px;
+      color: #d0deec;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #11bce9;
+      color: #06111d;
+      padding: 12px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 65px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      color: #39d5ff;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #b9c8d8;
+      max-width: 750px;
+      margin: 0 auto 35px;
+    }
+
+    .models {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .model-card {
+      background: #10243a;
+      border: 1px solid #244663;
+      padding: 25px;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+
+    .model-card:hover {
+      transform: translateY(-8px);
+      border-color: #39d5ff;
+      box-shadow: 0 10px 30px #0006;
+    }
+
+    .model-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .model-card h3 {
+      color: #39d5ff;
+      margin-bottom: 12px;
+    }
+
+    .model-card p {
+      color: #c6d3df;
+      font-size: 15px;
+    }
+
+    .steps {
+      background: #0c1b2e;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .steps p {
+      padding: 10px 0;
+      border-bottom: 1px solid #294057;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .team-member {
+      background: #10243a;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #244663;
+    }
+
+    .captain {
+      border: 2px solid #39d5ff;
+    }
+
+    .team-member h3 {
+      color: #39d5ff;
+      font-size: 17px;
+    }
+
+    .team-member p {
+      color: #b9c8d8;
+      font-size: 13px;
+    }
+
+    .rating-box {
+      max-width: 650px;
+      margin: auto;
+      background: #10243a;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #244663;
+    }
+
+    .rating-box label {
+      display: block;
+      margin: 14px 0 5px;
+      color: #dce9f5;
+    }
+
+    .rating-box input,
+    .rating-box select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #42617c;
+      background: #07111f;
+      color: white;
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 35px;
+      cursor: pointer;
+      color: #68798a;
+    }
+
+    .stars span.active {
+      color: #ffc928;
+    }
+
+    .rating-results {
+      margin-top: 25px;
+      padding: 18px;
+      background: #07111f;
+      border-radius: 10px;
+    }
+
+    .rating-results h3 {
+      color: #39d5ff;
+      margin-bottom: 10px;
+    }
+
+    .rating-results p {
+      margin: 7px 0;
+      color: #dce9f5;
+    }
+
+    footer {
+      background: #030a12;
+      text-align: center;
+      padding: 25px;
+      color: #9eb1c5;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 5px;
+      }
+
+      .hero {
+        padding: 65px 6%;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🚦 ROAD SAFETY</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#models">Models</a>
+      <a href="#working">Working</a>
+      <a href="#team">Team</a>
+      <a href="#rating">Rating</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>SMART TRANSPORTATION SYSTEM</h1>
+
+      <p>
+        Technology for safer roads and smarter transportation.
+        Our project demonstrates innovative ideas to prevent
+        accidents and improve road safety.
+      </p>
+
+      <a href="#models" class="btn">Explore Our Models</a>
+
+      <div style="margin-top:20px;">
+        <button class="btn" onclick="speak('en')">🔊 English</button>
+        <button class="btn" onclick="speak('hi')">🔊 Hindi</button>
+        <button class="btn" onclick="stopVoice()">⏹ Stop</button>
+      </div>
+    </section>
+
+    <section id="models">
+      <h2 class="section-title">Our Three Smart Models</h2>
+      <p class="section-description">
+        Three innovative working models designed to demonstrate
+        how technology can make transportation safer.
+      </p>
+
+      <div class="models">
+
+        <div class="model-card">
+          <div class="model-icon">🚆</div>
+          <h3>1. Automatic Obstacle Detection Train</h3>
+          <p>
+            This model detects an obstacle in front of a moving
+            model train. When an object is detected, the system
+            automatically stops the train to demonstrate
+            collision prevention.
+          </p>
+        </div>
+
+        <div class="model-card">
+          <div class="model-icon">🚗</div>
+          <h3>2. Smart U-Turn Collision Prevention</h3>
+          <p>
+            This model detects an approaching vehicle near a
+            U-turn. It gives a warning to demonstrate how
+            accidents caused by unsafe U-turns can be prevented.
+          </p>
+        </div>
+
+        <div class="model-card">
+          <div class="model-icon">🪖</div>
+          <h3>3. Smart Helmet Ignition System</h3>
+          <p>
+            This model demonstrates a bike that starts only
+            when the helmet is detected. It encourages helmet
+            use and promotes responsible riding.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="working">
+      <h2 class="section-title">How Our Project Works</h2>
+      <p class="section-description">
+        Our models use sensors and electronic components
+        to demonstrate smart safety features.
+      </p>
+
+      <div class="steps">
+        <p><strong>Step 1:</strong> Sensors detect objects or conditions.</p>
+        <p><strong>Step 2:</strong> The electronic system processes the information.</p>
+        <p><strong>Step 3:</strong> The model responds with a warning or automatic action.</p>
+        <p><strong>Step 4:</strong> The demonstration shows how technology can help improve road safety.</p>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2 class="section-title">Our Team</h2>
+      <p class="section-description">
+        The students behind the Road Safety project.
+      </p>
+
+      <div class="team-grid">
+
+        <div class="team-member captain">
+          <h3>Ariz Hussain</h3>
+          <p>Team Captain</p>
+        </div>
+
+        <div class="team-member">
+          <h3>Arham Shamsad</h3>
+          <p>Team Member</p>
+        </div>
+
+        <div class="team-member">
+          <h3>Salman Ansari</h3>
+          <p>Team Member</p>
+        </div>
+
+        <div class="team-member">
+          <h3>Moazzam Alam</h3>
+          <p>Team Member</p>
+        </div>
+
+        <div class="team-member">
+          <h3>Shanur Rahman</h3>
+          <p>Team Member</p>
+        </div>
+
+        <div class="team-member">
+          <h3>Abid Hussain</h3>
+          <p>Team Member</p>
+        </div>
+
+        <div class="team-member">
+          <h3>Yasin Nehal</h3>
+          <p>Team Member</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="rating">
+      <h2 class="section-title">Rate Our Project ⭐</h2>
+      <p class="section-description">
+        Your feedback helps us improve our project.
+        Please share your experience.
+      </p>
+
+      <div class="rating-box">
+
+        <form id="ratingForm">
+
+          <label for="visitorName">Your Name</label>
+          <input
+            type="text"
+            id="visitorName"
+            maxlength="40"
+            placeholder="Enter your name or nickname"
+            required
+          >
+
+          <label for="visitorCategory">You are a</label>
+          <select id="visitorCategory" required>
+            <option value="">Select your category</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Student">Student</option>
+            <option value="Judge">Judge</option>
+            <option value="Guardian">Guardian</option>
+          </select>
+
+          <label>Your Rating</label>
+
+          <div class="stars" id="starRating">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+
+          <input type="hidden" id="selectedRating" value="0">
+
+          <button class="btn" type="submit">
+            Submit Rating
+          </button>
+
+          <p id="ratingMessage" style="margin-top:12px;"></p>
+
+        </form>
+
+        <div class="rating-results">
+          <h3>Live Project Ratings</h3>
+          <p>Total Votes: <span id="totalVotes">0</span></p>
+          <p>Overall Average: <span id="overallAverage">0.0</span> / 5</p>
+          <p>Teachers: <span id="teacherAverage">0.0</span> / 5</p>
+          <p>Students: <span id="studentAverage">0.0</span> / 5</p>
+          <p>Judges: <span id="judgeAverage">0.0</span> / 5</p>
+          <p>Guardians: <span id="guardianAverage">0.0</span> / 5</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🚦 ROAD SAFETY – SMART TRANSPORTATION SYSTEM</p>
+    <p>Designed for our School Science Exhibition</p>
+    <p>Technology Today, Safer Roads Tomorrow.</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
